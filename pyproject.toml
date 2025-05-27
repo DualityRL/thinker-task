@@ -1,0 +1,100 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thinker_task"
+version = "0.1.0" # This will be dynamically sourced if tool.setuptools.dynamic.version is working
+description = "A project for Thinker task." 
+authors = [
+    {name = "anonymous", email = "anonymous@gmail.com"} # FIXME: Update with your details
+]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+dependencies = [
+    # Core dependencies from your install script with specified versions
+    "torch==2.6.0",
+    "torchvision==0.21.0",
+    "torchaudio==2.6.0",
+    "opencv-python==4.8.0.74",
+    "latex2sympy2_extended", 
+    "word2number",           
+    "timeout_decorator",     
+    "ninja",                 
+    "deepspeed==0.16.6",     
+    "wandb",                 
+    "tensorboard",           
+    "ray==2.44.1",
+    "vllm==0.8.1",
+    "omegaconf==2.4.0.dev3",
+    "loguru",                
+    "peft",                  
+    "flash_attn==2.7.4.post1",
+    "antlr4-python3-runtime==4.11.0",
+    "math-verify==0.6.0",
+    "joblib",
+    "tabulate",
+    "tqdm",
+    "sentencepiece",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.2.5",
+    "pytest-cov",
+    "black==22.8.0"
+]
+
+[tool.setuptools]
+packages = ["thinker_task"]
+
+[tool.setuptools.dynamic]
+version = {attr = "thinker_task.__version__"} 
+readme = {file = ["README.md"]}
+
+[tool.pytest.ini_options]
+addopts = "-v -s"
+testpaths = [
+    "tests",
+]
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+line_length = 120
+known_third_party = ["wandb", "torch", "ray", "peft", "vllm", "loguru", "ninja", "opencv", "deepspeed", "omegaconf", "joblib", "tqdm", "sentencepiece"] # Added some more
+
+[tool.black]
+line-length = 120
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.flake8]
+max-line-length = 120
+max-doc-length = 120
+extend-ignore = [
+    "E121", "E123", "E126", "E226", "E24", "E704", "F401", "E203", "E231",
+    "E501", "E741", "W503", "W505", "W605",
+]
